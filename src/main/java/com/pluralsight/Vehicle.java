@@ -42,5 +42,30 @@ public class Vehicle extends Asset{
         this.odometer = odometer;
     }
     //Override getValue()
+    @Override
+    public double getValue() {
+        int currentYear = Year.now().getValue();
+        int age = currentYear - year;
 
+        double value = getOriginalcost();
+
+        if (age <=3) {
+            value = value - (value * 0.03 * age);
+        } else if (age<=6) {
+            value=value - (value * 0.06 * age);
+        } else if (age <=10) {
+            value = value -(value * 0.08 * age );
+        } else {
+            value=1000;
+        }
+
+        //math to reduce by 25% if 100k miles+, unless its a Honda or a Toyota
+        if (odometer>100000 &&
+            !makeModel.toLowerCase().contains("honda")&&
+            !makeModel.toLowerCase().contains("toyota")) {
+
+            value = value * 0.75;
+        }
+        return value;
+    }
 }

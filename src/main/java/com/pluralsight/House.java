@@ -14,7 +14,53 @@ public class House extends Asset {
         this.squareFoot = squareFoot;
         this.lotSize = lotSize;
     }
+    //getters and setters
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+    public int getCondition() {
+        return condition;
+    }
+
+    public void setCondition(int condition) {
+        this.condition = condition;
+    }
+    public int getSquareFoot() {
+        return squareFoot;
+    }
+    public void setSquareFoot(int squareFoot) {
+        this.squareFoot = squareFoot;
+    }
+    public int getLotSize() {
+        return lotSize;
+    }
+    public void setLotSize(int lotSize) {
+        this.lotSize = lotSize;
+    }
 
 
-
+    //Override getvalue
+    @Override
+    public double getValue() {
+        double valuePerSquareFoot = 0;
+        switch (condition) {
+            case 1:
+                valuePerSquareFoot = 180;
+                break;
+            case 2:
+                valuePerSquareFoot = 130;
+                break;
+            case 3:
+                valuePerSquareFoot = 90;
+                break;
+            case 4:
+                valuePerSquareFoot = 80;;
+                break;
+        }
+        return (squareFoot * valuePerSquareFoot)+(lotSize*0.25);
+    }
 }

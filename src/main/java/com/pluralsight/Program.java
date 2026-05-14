@@ -38,15 +38,35 @@ public class Program {
         ));
 
         assets.add(new Vehicle(
-                "Family of 9 Car"
+                "Family of 9 Car",
                 "2014-11-02",
                 24000,
-                "Honda Odyssey"
+                "Honda Odyssey",
                 2014,
                 12000
         ));
 
         //Looping through assets
+
+        for (Asset asset : assets) {
+            System.out.println("Description: " + asset.getDescription());
+            System.out.println("Date Acquired: " + asset.getDateAcquired());
+            System.out.println("Original Cost: " + asset.getOriginalcost());
+            System.out.println("Current Value: " + asset.getValue());
+
+            if (asset instanceof House) {
+                House house = (House) asset;
+
+                System.out.println("Address: " + house.getAddress());
+            } else if (asset instanceof Vehicle) {
+                Vehicle vehicle = (Vehicle) asset;
+
+                System.out.println("Vehicle: " +
+                        vehicle.getYear()+ " " +
+                        vehicle.getMakeModel());
+            }
+            System.out.println("---------------------------------");
+        }
 
     }
 }
